@@ -12,6 +12,11 @@ const TOPICS = {
       id: '7-1sm',
       title: 'Самостоятельная работа 1 · Аппаратное обеспечение и файловая система',
       path: '7grade/1sm/index.html'
+    },
+    {
+      id: '7-final',
+      title: 'Контрольная работа по 2 четверти',
+      path: '7grade/final/index.html'
     }
   ],
   '8': [
