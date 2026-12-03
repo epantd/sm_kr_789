@@ -237,14 +237,20 @@ function applyFilters() {
    ТАБЛИЦА РЕЗУЛЬТАТОВ
    ========================================================== */
 
-function renderResultsTable(rows) {
-  const columns = [
-    'Дата', 'Фамилия', 'Имя', 'Класс', 'Буква',
-    'З1', 'З2', 'З3', 'З4', 'З5', 'З6',
-    'З7', 'З8', 'З9', 'З10', 'З11', 'З12',
-    'Итого', 'Оценка'
-  ];
+function buildColumns(rows) {
+  const first = rows[0] || {};
+  const keys = Object.keys(first);
 
+  // Все ключи З1, З2, … ЗN — сортируем по номеру
+  const taskKeys = keys
+    .filter(k => /^З\d+$/.test(k))
+    .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+
+  return ['Дата', 'Фамилия', 'Имя', 'Класс', 'Буква', ...taskKeys, 'Итого', 'Оценка'];
+}
+
+function renderResultsTable(rows) {
+  const columns = buildColumns(rows);
   el.resultsBody.innerHTML = '';
 
   rows.forEach(row => {
@@ -262,7 +268,6 @@ function renderResultsTable(rows) {
       }
 
       if (value === undefined || value === null) value = '';
-
       td.textContent = value;
 
       if (col === 'Оценка') {
