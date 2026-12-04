@@ -26,14 +26,14 @@ const TOPICS = {
       path: '8grade/2sm/index.html'
     }
   ],
-    '9': [
+  '9': [
     {
       id: '9-3sm',
       title: 'Самостоятельная работа 1 · БД и Графы',
       path: '9grade/3sm/index.html'
     },
     {
-      id: '9-2-final',
+      id: '9-2-final',   // ← исправлено: было '9-3sm'
       title: 'Контрольная работа по 2 четверти',
       path: '9grade/9-2-final/9kl-final.html'
     }
@@ -55,6 +55,7 @@ const el = {
   letterFilter:   document.getElementById('letterFilter'),
   resultsStatus:  document.getElementById('resultsStatus'),
   tableWrap:      document.getElementById('tableWrap'),
+  resultsHead:    document.getElementById('resultsHead'),   // ← новое
   resultsBody:    document.getElementById('resultsBody')
 };
 
@@ -167,6 +168,7 @@ function loadResults() {
   el.resultsStatus.hidden = false;
   el.tableWrap.hidden = true;
   el.resultsBody.innerHTML = '';
+  el.resultsHead.innerHTML = '';
   lastLoadedRows = [];
 
   const url = SCRIPT_URL
@@ -256,8 +258,24 @@ function buildColumns(rows) {
 
 function renderResultsTable(rows) {
   const columns = buildColumns(rows);
-  el.resultsBody.innerHTML = '';
 
+  /* ---- Шапка (динамическая) ---- */
+  el.resultsHead.innerHTML = '';
+  const headRow = document.createElement('tr');
+  columns.forEach(col => {
+    const th = document.createElement('th');
+    // «З3» → «Задание 3» для читаемости, «Дата»/«Итого»/… оставляем как есть
+    if (/^З\d+$/.test(col)) {
+      th.textContent = 'Задание ' + col.slice(1);
+    } else {
+      th.textContent = col;
+    }
+    headRow.appendChild(th);
+  });
+  el.resultsHead.appendChild(headRow);
+
+  /* ---- Тело ---- */
+  el.resultsBody.innerHTML = '';
   rows.forEach(row => {
     const tr = document.createElement('tr');
 
