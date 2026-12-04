@@ -31,6 +31,11 @@ const TOPICS = {
       id: '9-3sm',
       title: 'Самостоятельная работа 1 · БД и Графы',
       path: '9grade/3sm/index.html'
+    },
+    {
+      id: '9-3sm',
+      title: 'Контрольная работа по 2 четверти',
+      path: '9grade/9-2-final/9kl-final.html'
     }
   ]
 };
