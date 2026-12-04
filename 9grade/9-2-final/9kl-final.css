@@ -1,0 +1,471 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #eef2f9;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #4f6ef7;
+  --accent-dark: #3b57d6;
+  --green: #16a34a;
+  --green-bg: #dcfce7;
+  --red: #dc2626;
+  --red-bg: #fee2e2;
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --border: #dbe3ef;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(30, 41, 59, .08);
+}
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Helvetica Neue', sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #e0e9ff 0%, var(--bg) 45%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+}
+
+.app { max-width: 900px; margin: 0 auto; }
+
+.app-header { text-align: center; margin-bottom: 24px; }
+.app-header h1 { font-size: clamp(22px, 4vw, 30px); margin: 0 0 8px; letter-spacing: -.02em; }
+.app-subtitle { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+
+/* ---------- Карточка ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.instruction { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: #334155; white-space: pre-line; }
+
+/* ---------- Форма ---------- */
+.form { display: grid; gap: 14px; margin-bottom: 16px; }
+.field { display: grid; gap: 6px; }
+.field > span { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.field input, .field select {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, .18);
+}
+
+.form-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* ---------- Прогресс ---------- */
+.progress-wrap { max-width: 420px; margin: 0 auto; }
+.progress-text { font-size: 14px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.progress-bar { height: 10px; background: #dbe3f2; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #6a8bff, var(--accent)); border-radius: 999px; transition: width .35s ease; }
+
+/* ---------- Задание ---------- */
+.task-topic { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.task-instruction { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: #334155; white-space: pre-line; }
+
+/* ---------- Таблица данных ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+.data-table th { background: #f1f5fd; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 2px solid var(--border); }
+.data-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); color: #334155; }
+.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+/* ---------- Подвопросы для БД ---------- */
+.db-questions {
+  margin-bottom: 18px;
+}
+.db-q-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  border-left: 3px solid var(--accent);
+}
+.db-q-row .q-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 13px;
+}
+.db-q-row .q-text {
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #334155;
+}
+.db-q-row .q-input {
+  flex-shrink: 0;
+  width: 70px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.db-q-row .q-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, .18);
+}
+
+.db-chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+/* ---------- Граф (SVG) ---------- */
+.graph-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+.graph-svg { max-width: 100%; height: auto; min-width: 500px; }
+
+/* ---------- Варианты ответа и ввод ---------- */
+.input-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+.input-answer {
+  width: 100%;
+  max-width: 200px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 24px;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input-answer:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 110, 247, .18); }
+
+/* ---------- Диаграммы ---------- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.chart-option {
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+}
+.chart-option:hover { border-color: var(--accent); background: #f7f9ff; }
+.chart-option.selected { border-color: var(--accent); background: #eef3ff; box-shadow: 0 0 0 3px rgba(79, 110, 247, .18); }
+.pie-svg { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 8px; }
+.pie-legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.pie-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pie-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ---------- Кнопки ---------- */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(79, 110, 247, .35); }
+.btn-primary:hover { background: var(--accent-dark); }
+
+.feedback { text-align: center; font-size: 14px; font-weight: 600; margin: 6px 0 14px; min-height: 20px; color: var(--amber); }
+
+/* ---------- Финал ---------- */
+.finish { text-align: center; padding: 48px 24px; }
+.finish-emoji { font-size: 56px; margin-bottom: 12px; }
+.finish h2 { margin: 0 0 12px; }
+.finish p { color: var(--muted); margin: 0 0 24px; line-height: 1.6; }
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 600px) {
+  .card { padding: 16px; }
+  .btn { padding: 11px 20px; font-size: 15px; }
+  .data-table { font-size: 11px; }
+  .input-answer { font-size: 20px; padding: 12px; }
+  .charts-grid { grid-template-columns: repeat(2, 1fr); }
+  .db-q-row { flex-wrap: wrap; }
+  .db-q-row .q-input { width: 60px; }
+}
+
+
+/* ---------- Интерактивная таблица (Calc) ---------- */
+.data-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.data-toolbar-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.header-cell { cursor: pointer; user-select: none; transition: background .15s; }
+.header-cell:hover { background: #e4ecfc; }
+.header-cell.selected-header { background: #c7d9ff; box-shadow: inset 0 0 0 2px var(--accent); }
+
+.toolbar-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all .15s;
+}
+.toolbar-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.mini-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 12px;
+  padding: 8px 12px;
+  background: #f1f5fd;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.menu-wrapper { position: relative; display: inline-block; }
+.dropdown-menu {
+  position: absolute;
+  top: 100%; left: 0;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  z-index: 100;
+  min-width: 180px;
+  overflow: hidden;
+}
+.dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background .12s;
+}
+.dropdown-item:hover { background: #eef3ff; }
+
+/* Мини-таблица для ввода */
+.mini-table {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 12px;
+  border-collapse: collapse;
+  font-size: 14px;
+  cursor: pointer;
+  transition: box-shadow .15s, background .15s;
+}
+.mini-table th, .mini-table td { border: 1px solid var(--border); padding: 8px 12px; text-align: center; }
+.mini-table th { background: #f1f5fd; font-weight: 600; }
+.mini-table.selected { background: #eef3ff; box-shadow: 0 0 0 3px var(--accent); }
+.table-input {
+  width: 60px;
+  text-align: center;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  padding: 6px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+.table-input:focus { border-color: var(--accent); }
+
+/* Мастер диаграмм */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, .6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+}
+.modal-close {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: none; border: none;
+  font-size: 24px; color: var(--muted);
+  cursor: pointer;
+}
+.chart-type-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.chart-type-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.chart-type-option.active { border-color: var(--accent); background: #eef3ff; }
+.chart-type-option input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.chart-container { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; }
+.pie-chart {
+  width: 140px; height: 140px; border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 12px; }
+.chart-legend span { display: flex; align-items: center; gap: 4px; }
+.chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+
+/* ====== Дополнения для контрольной 9 класса ====== */
+
+/* SVG для графов A-E (5 вершин, из тренажёра) */
+.graph-svg-last { width: 100%; max-width: 500px; height: 300px; }
+
+.graph-edge { stroke: #475569; stroke-width: 3; cursor: pointer; }
+.graph-edge.selected { stroke: var(--accent); stroke-width: 5; }
+.graph-edge.ok { stroke: var(--green); }
+.graph-edge.wrong { stroke: var(--red); stroke-dasharray: 5; }
+.graph-edge.missed { stroke: #f59e0b; stroke-width: 3; stroke-dasharray: 6 4; }
+.graph-edge.unknown { stroke: var(--red); stroke-width: 3; }
+.graph-edge.hidden { display: none; }
+
+.graph-node { fill: #fff; stroke: #475569; stroke-width: 3; cursor: pointer; transition: all 0.2s; }
+.graph-node:hover { fill: #eef2ff; stroke: var(--accent); }
+.graph-node.active { fill: var(--accent); stroke: var(--accent-dark); }
+.graph-node.pass { fill: #fef3c7; stroke: #d97706; }
+.graph-node.start { fill: #dcfce7; stroke: #16a34a; }
+.graph-node.end { fill: #fee2e2; stroke: #dc2626; }
+
+.graph-text {
+  font-family: sans-serif; font-size: 18px; font-weight: bold; fill: #1e293b;
+  pointer-events: none; user-select: none; text-anchor: middle; dominant-baseline: central;
+}
+.graph-weight {
+  font-family: monospace; font-size: 16px; font-weight: bold; fill: #0f172a;
+  pointer-events: none; user-select: none; text-anchor: middle; dominant-baseline: central;
+}
+
+.edge-counter { text-align: center; font-size: 14px; color: var(--muted); margin: 8px 0; }
+.edge-counter b { color: var(--text); }
+
+/* Поле ввода для минимальной длины в graph_full */
+.min-len-row {
+  display: flex; gap: 12px; align-items: center; justify-content: center;
+  flex-wrap: wrap; margin: 14px 0 4px; font-weight: 600; color: #334155;
+}
+.min-len-row input {
+  width: 140px; padding: 10px 14px; font-family: 'Consolas', monospace;
+  font-size: 18px; text-align: center;
+  border: 2px solid var(--border); border-radius: 10px; outline: none;
+}
+.min-len-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,110,247,.15); }
