@@ -24,6 +24,11 @@ const TOPICS = {
       id: '8-2sm',
       title: 'Самостоятельная работа 1 · Логика и таблицы истинности',
       path: '8grade/2sm/index.html'
+    },
+    {
+      id: '8-2-final',
+      title: 'Самостоятельная работа 1 · Логика и таблицы истинности',
+      path: '8grade/8-2-final/8kl-final.html'
     }
   ],
   '9': [
