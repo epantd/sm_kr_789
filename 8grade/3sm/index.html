@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Самостоятельная работа · 8 класс · Робот</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ЭКРАН 1: ФОРМА -->
+<section id="screen-start" class="screen">
+  <header class="app-header">
+    <h1>Самостоятельная работа</h1>
+    <p class="app-subtitle">Исполнитель Робот · 8 класс</p>
+  </header>
+
+  <div class="card">
+    <p class="instruction">Введите свои данные. Оценку вы узнаете от учителя после проверки.</p>
+
+    <form id="startForm" class="form">
+      <label class="field">
+        <span>Фамилия</span>
+        <input type="text" id="lastName" required maxlength="40" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Имя</span>
+        <input type="text" id="firstName" required maxlength="40" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Класс</span>
+        <input type="text" id="grade" value="8" required maxlength="2" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Буква класса</span>
+        <select id="letter" required>
+          <option value="">—</option>
+          <option>A</option><option>B</option><option>C</option>
+          <option>D</option><option>E</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Начать работу →</button>
+      </div>
+    </form>
+
+    <p class="form-note">
+      ⚠️ После нажатия «Начать» вернуться назад будет нельзя.<br>
+      Чтобы сдать задание, напишите программу и выберите «Программа → Сохранить как...».
+    </p>
+  </div>
+</section>
+
+<!-- ЭКРАН 2: ЗАДАНИЯ -->
+<section id="screen-quiz" class="screen" hidden>
+  <header class="app-header">
+    <h1>Самостоятельная работа</h1>
+    <div class="progress-wrap">
+      <div class="progress-text" id="progressText"></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </header>
+
+  <div class="task-panel">
+    <div class="task-header">
+      <h2 id="taskTitle">Задание 1</h2>
+      <p id="taskDescription" style="white-space: pre-line;"></p>
+      <p style="font-size: 13px; color: #666; margin-top: 10px;">
+        <b>Как выполнять:</b><br>
+        1. Нажмите «Робот» → «Редактировать обстановку».<br>
+        2. Постройте стены и поставьте робота так, как показано на <b>картинке справа</b>.<br>
+        3. Напишите программу в окне слева и сохраните её через «Программа → Сохранить как...».
+      </p>
+    </div>
+    <div class="task-preview">
+      <div class="preview-label">Обстановка:</div>
+      <canvas id="targetEnvCanvas" width="200" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="kumir-app">
+    <div class="kumir-menubar">
+      <div class="menu-item" onclick="toggleRobotMenu(event)">Робот</div>
+      <div class="menu-item" onclick="toggleProgramMenu(event)">Программа</div>
+      <div class="menu-item">Инфо</div>
+    </div>
+
+    <div class="dropdown-menu" id="robotMenu">
+      <div class="menu-item" onclick="resetEnvironment()">Вернуть исходную обстановку</div>
+      <div class="menu-item" onclick="toggleEditMode()" id="btnEditMode">Редактировать обстановку</div>
+      <div class="separator"></div>
+      <div class="menu-item" onclick="toggleExecutorWindow()">Показать окно исполнителя</div>
+    </div>
+
+    <div class="dropdown-menu" id="programMenu" style="left: 60px;">
+      <div class="menu-item" onclick="openSaveDialog()">Сохранить как...</div>
+    </div>
+
+    <div class="kumir-toolbar">
+      <button class="tool-btn" id="btnRun" onclick="startExecution()" title="Начать выполнение">▶</button>
+      <button class="tool-btn" id="btnStep" onclick="stepExecution()" title="Выполнить шаг">⏭</button>
+      <button class="tool-btn" onclick="stopExecution()" title="Прервать">⏹</button>
+      <div class="toolbar-sep"></div>
+      <span class="toolbar-text">Исполнитель: Робот</span>
+      <div style="flex:1"></div>
+      <span id="progressTextToolbar" style="margin-right: 15px; font-weight: bold; color: #555;"></span>
+    </div>
+
+    <div class="kumir-workspace">
+      <div class="code-editor">
+        <textarea id="codeArea" spellcheck="false" placeholder="Напишите код здесь..."></textarea>
+      </div>
+
+      <div class="executor-window" id="executorWindow">
+        <div class="executor-title">
+          <span>Робот - 1.fil</span>
+        </div>
+        <div class="executor-content">
+          <canvas id="robotCanvas" width="440" height="440"></canvas>
+        </div>
+        <div class="executor-status">
+          <span id="statusMessage">Готов к работе</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЭКРАН 3: ГОТОВО -->
+<section id="screen-done" class="screen" hidden>
+  <div class="card finish">
+    <div class="finish-emoji" id="finishEmoji">✅</div>
+    <h2 id="finishTitle">Ответы отправлены</h2>
+    <p id="finishText">Спасибо! Оценку вы узнаете от учителя.</p>
+  </div>
+</section>
+
+<!-- МОДАЛЬНОЕ ОКНО СОХРАНЕНИЯ -->
+<div class="modal-overlay" id="saveModal" style="display: none;">
+  <div class="fm-window">
+    <div class="fm-titlebar">Сохранение файла</div>
+    <div class="fm-toolbar">
+      <span style="cursor:pointer;" title="Назад">⬅</span>
+      <span style="cursor:pointer;" title="Вперед">➡</span>
+      <input type="text" value="/home/student/Сдача кумира" readonly>
+    </div>
+
+    <div class="fm-content">
+      <div class="fm-sidebar">
+        <div class="fm-sidebar-item active">📁 Сдача кумира</div>
+        <div class="fm-sidebar-item">📁 Документы</div>
+        <div class="fm-sidebar-item">📁 Загрузки</div>
+      </div>
+      <div class="fm-main">
+        <div class="fm-list">
+          <div class="fm-file">📄 test.kum</div>
+          <div class="fm-file">📄 homework.kum</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fm-footer">
+      <label>Имя файла:</label>
+      <input type="text" id="fileNameInput" value="newfile.kum" onfocus="this.select()">
+      <button onclick="saveFile()">Сохранить</button>
+      <button onclick="closeSaveDialog()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
