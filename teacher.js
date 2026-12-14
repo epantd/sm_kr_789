@@ -17,6 +17,11 @@ const TOPICS = {
       id: '7-final',
       title: 'Контрольная работа по 2 четверти',
       path: '7grade/final/index.html'
+    },
+    {
+      id: '7-3sm',
+      title: 'Самостоятельная работа 3. Единицы измерения и информационный объем.',
+      path: '7grade/3sm/7kl-sm3.html'
     }
   ],
   '8': [
