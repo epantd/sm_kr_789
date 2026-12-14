@@ -94,7 +94,7 @@ function genExpression() {
     return {
       topic: 'Выражения',
       type: 'input',
-      title: `Вычисли (во сколько раз): ${bytes} байт / ${bits} бит.\nВ ответе укажи только число.`,
+      title: `Вычисли  ${bytes} байт / ${bits} бит.\nВ ответе укажи только число.`,
       answer: String(mult)
     };
   }
@@ -107,7 +107,7 @@ function genExpression() {
   return {
     topic: 'Выражения',
     type: 'input',
-    title: `Вычисли (во сколько раз): ${kb} Кбайт / ${bytes} байт.\nВ ответе укажи только число.`,
+    title: `Вычисли ${kb} Кбайт / ${bytes} байт.\nВ ответе укажи только число.`,
     answer: String(kbInBytes / bytes)
   };
 }
